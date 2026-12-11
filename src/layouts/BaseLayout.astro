@@ -1,0 +1,70 @@
+
+---
+import '../styles/global.css';
+interface Props {
+    title?: string;
+    description: string;
+    noindex?: boolean;
+}
+const { title = 'Thomas Eardley | Graduate Software Engineer', description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const shareImage = new URL('/portfolio-share.jpg', Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content={description} />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        {noindex ? <meta name="robots" content="noindex" /> : <>
+            <link rel="canonical" href={canonical} />
+            <meta property="og:type" content="website" />
+            <meta property="og:title" content={title} />
+            <meta property="og:description" content={description} />
+            <meta property="og:url" content={canonical} />
+            <meta property="og:image" content={shareImage} />
+            <meta property="og:image:alt" content="Thomas Eardley, Graduate Software Engineer" />
+        </>}
+        <title>{title}</title>
+    </head>
+    <body class="min-h-screen bg-[#101010] text-neutral-200 selection:bg-orange-500 selection:text-black">
+        <a href="#main" class="sr-only focus:not-sr-only">Skip to content</a>
+        <!-- Navigation -->
+        <header class="border-b border-neutral-800">
+            <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-6">
+                <a href="/" aria-label="TE. Thomas Eardley home" class="font-mono text-xl font-bold">
+                    TE<span class="text-orange-500">.</span>
+                </a>
+
+                <div class="flex gap-5 font-mono text-xs text-neutral-400 sm:gap-8 sm:text-sm">
+                    <a href="/#about" class="hover:text-orange-500">About</a>
+                    <a href="/#projects" class="hover:text-orange-500">Projects</a>
+                    <a href="/#skills" class="hover:text-orange-500">Skills</a>
+                    <a href="/#contact" class="hover:text-orange-500">Contact</a>
+                </div>
+            </nav>
+        </header>
+
+        <slot />
+        <!-- Footer -->
+        <footer class="border-t border-neutral-800">
+
+            <div class="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 px-6 py-8 font-mono text-xs text-neutral-400">
+
+                <p>
+                    © {new Date().getFullYear()} Thomas Eardley
+                </p>
+
+                <p>
+                    Built with Astro & Tailwind CSS.
+                </p>
+
+            </div>
+
+        </footer>
+
+
+    </body>
+</html>

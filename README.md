@@ -1,43 +1,23 @@
-# Astro Starter Kit: Minimal
+# Thomas Eardley’s portfolio
 
-```sh
-npm create astro@latest -- --template minimal
-```
+A static Astro site styled with Tailwind CSS.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Local development
 
-## 🚀 Project Structure
+From the repository root, run `nvm install` and `nvm use` (or install the Node.js version in `.nvmrc`), then `npm ci`.
 
-Inside of your Astro project, you'll see the following folders and files:
+Run `npm run dev -- --background` to start development. Use `npm run astro -- dev status`, `npm run astro -- dev logs` and `npm run astro -- dev stop` to manage the server.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+Run `npm run check` for Astro and TypeScript diagnostics. Run `npm run build` to generate the site in `dist/`. Use `npm run preview` to serve the production build locally.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Cloudflare Pages
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+1. Choose your GitHub repository. For a new repository, create it empty. From the portfolio directory, use `git remote -v` to check the connection. If no remote is configured, copy the repository URL from GitHub and add it as `origin` with `git remote add origin` followed by the copied URL. Review `git status`, include the source, public assets, lockfile and configuration in your commit, then run `git push -u origin master`.
+2. In Cloudflare **Workers & Pages**, select **Create application → Continue to Pages → Import an existing Git repository**. Choose GitHub, grant Cloudflare access to the portfolio repository, select it and choose **Begin setup**.
+3. Select **Astro**, production branch **master**, build command **npm run build**, and output directory **dist**. Leave the root directory blank. The build reads the Node version from `.nvmrc`. No application environment variables are required.
+4. Deploy and verify the homepage, both project links and an unknown URL on the assigned Pages address.
+5. In the Pages project, open **Custom domains → Set up a custom domain**, enter `tomeardley.me` and review the proposed DNS change. Wait for DNS and certificate activation, then verify the site at `https://tomeardley.me` and check `/robots.txt` and `/sitemap-index.xml`.
 
-Any static assets, like images, can be placed in the `public/` directory.
+Subsequent pushes or merges to `master` trigger production builds automatically.
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+[Cloudflare Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/) · [Custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/)

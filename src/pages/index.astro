@@ -1,16 +1,355 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const projects = [
+    {
+        number: '01',
+        name: 'LifeEngine',
+        category: 'Full-stack Development / AI',
+        description: 'An intelligent scheduling application combining genetic algorithms, personalised scheduling and a locally hosted AI agent.',
+        technologies: ['Python', 'Flask', 'React', 'PostgreSQL', 'Ollama'],
+        detail: 'Final-year group project · 72%',
+        github: 'https://github.com/tom-and-dan/LifeEngine'
+    },
+    {
+        number: '02',
+        name: 'SmartPlantPot',
+        category: 'Embedded Systems / IoT',
+        description: 'An autonomous plant monitoring and irrigation system combining embedded firmware, environmental sensors and a locally hosted web dashboard.',
+        technologies: ['C++', 'ESP32', 'PlatformIO', 'JavaScript'],
+        detail: 'Independent project · 2026',
+        github: 'https://github.com/Thomas12356/SmartPlantPot'
+    }
+];
+
+const skills = [
+    {
+        category: 'Languages',
+        items: ['Python', 'JavaScript', 'C++', 'Java', 'SQL']
+    },
+    {
+        category: 'Web Development',
+        items: ['Flask', 'React', 'HTML', 'CSS', 'REST APIs']
+    },
+    {
+        category: 'Databases',
+        items: ['PostgreSQL', 'SQLAlchemy']
+    },
+    {
+        category: 'Infrastructure',
+        items: ['Linux', 'Docker', 'Git', 'SSH']
+    },
+    {
+        category: 'Embedded Systems',
+        items: ['ESP32', 'Arduino', 'PlatformIO']
+    },
+    {
+        category: 'AI Integration',
+        items: ['Ollama', 'LLM Tool Calling']
+    }
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout description="Thomas Eardley’s software engineering portfolio, featuring full-stack development, AI scheduling and embedded systems projects.">
+        <main id="main" tabindex="-1" class="mx-auto max-w-6xl px-6">
+
+            <!-- Introduction -->
+            <section id="about" class="grid items-center gap-12 py-20 lg:grid-cols-[1.5fr_1fr] lg:py-28">
+
+                <div>
+                    <p class="mb-5 font-mono text-sm text-orange-500">
+                        // Hello, I'm
+                    </p>
+
+                    <h1 class="text-5xl font-bold tracking-tight sm:text-6xl">
+                        Thomas Eardley<span class="text-orange-500">.</span>
+                    </h1>
+
+                    <h2 class="mt-4 font-mono text-lg text-neutral-400">
+                        Graduate Software Engineer
+                    </h2>
+
+                    <div class="mt-8 space-y-4 leading-relaxed text-neutral-400">
+                        <p>
+                            I'm a Computer Science graduate with a passion
+                            for creating things and understanding how they work.
+                            My interest in programming began at a young age,
+                            when my computer science teacher mentored me
+                            one-on-one in Python.
+                        </p>
+
+                        <p>
+                            Since then, I've developed a particular interest
+                            in using software to automate everyday processes,
+                            improve productivity and solve practical problems.
+                        </p>
+
+                        <p>
+                            I'm most confident developing web applications
+                            with Python and Flask, but what really motivates
+                            me is taking an idea and turning it into something
+                            real, whether that's through software development,
+                            electronics or physical prototyping.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 flex flex-wrap gap-4">
+                        <a href="#projects"
+                           class="rounded-md bg-orange-500 px-5 py-3 font-mono text-sm font-semibold text-black transition hover:bg-orange-400">
+                            View projects
+                        </a>
+
+                        <a href="#contact"
+                           class="rounded-md border border-neutral-700 px-5 py-3 font-mono text-sm transition hover:border-orange-500">
+                            Get in touch
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Terminal panel -->
+                <div class="overflow-hidden rounded-lg border border-neutral-800 bg-[#181818]">
+
+                    <div class="flex items-center gap-2 border-b border-neutral-800 px-4 py-3">
+                        <span class="h-3 w-3 rounded-full bg-red-500"></span>
+                        <span class="h-3 w-3 rounded-full bg-yellow-500"></span>
+                        <span class="h-3 w-3 rounded-full bg-green-500"></span>
+
+                        <span class="ml-3 font-mono text-xs text-neutral-400">
+                            about.py
+                        </span>
+                    </div>
+
+                    <div class="space-y-3 overflow-x-auto p-6 font-mono text-sm leading-relaxed">
+
+                        <p class="text-neutral-400"># A little about me</p>
+
+                        <p>
+                            <span class="text-orange-400">name</span> =
+                            <span class="text-green-400">"Thomas Eardley"</span>
+                        </p>
+
+                        <p>
+                            <span class="text-orange-400">degree</span> =
+                            <span class="text-green-400">"Computer Science"</span>
+                        </p>
+
+                        <p>
+                            <span class="text-orange-400">university</span> =
+                            <span class="text-green-400">"University of Kent"</span>
+                        </p>
+
+                        <p>
+                            <span class="text-orange-400">classification</span> =
+                            <span class="text-green-400">"2:1"</span>
+                        </p>
+
+                        <p class="text-orange-400">interests = [</p>
+
+                        <div class="space-y-2 pl-6 text-green-400">
+                            <p>"Software development",</p>
+                            <p>"Automation",</p>
+                            <p>"Electronics",</p>
+                            <p>"Physical prototyping"</p>
+                        </div>
+
+                        <p class="text-orange-400">]</p>
+
+                        <p class="pt-3 text-neutral-400">
+                            # Always learning, always building.
+                        </p>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured projects -->
+            <section id="projects" class="border-t border-neutral-800 py-16">
+
+                <p class="mb-3 font-mono text-sm text-orange-500">
+                    01 / PROJECTS
+                </p>
+
+                <h2 class="text-3xl font-bold">Selected work</h2>
+
+                <p class="mt-3 text-neutral-400">
+                    A selection of projects exploring software,
+                    automation and embedded systems.
+                </p>
+
+                <div class="mt-10 grid gap-6 md:grid-cols-2">
+
+                    {projects.map(project => (
+                        <article class="flex flex-col rounded-lg border border-neutral-800 bg-[#181818] p-7 transition hover:border-orange-500/60">
+
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="font-mono text-sm text-orange-500">
+                                    / {project.number}
+                                </span>
+
+                                <span class="font-mono text-xs text-neutral-400">
+                                    {project.category}
+                                </span>
+                            </div>
+
+                            <h3 class="mt-6 text-2xl font-bold">
+                                {project.name}
+                            </h3>
+
+                            <p class="mt-2 font-mono text-xs text-orange-400">
+                                {project.detail}
+                            </p>
+
+                            <p class="mt-4 leading-relaxed text-neutral-400">
+                                {project.description}
+                            </p>
+
+                            <div class="mt-6 flex flex-wrap gap-2">
+                                {project.technologies.map(technology => (
+                                    <span class="rounded border border-neutral-700 px-3 py-1 font-mono text-xs text-neutral-300">
+                                        {technology}
+                                    </span>
+                                ))}
+                            </div>
+
+                            <div class="mt-auto flex flex-wrap gap-x-6 gap-y-3 pt-8">
+                                <a href={`/projects/${project.name.toLowerCase()}/`} aria-label={`Read case study → ${project.name}`} class="font-mono text-sm font-semibold text-orange-400 hover:underline">Read case study →</a>
+                                <a href={project.github}
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="font-mono text-sm text-orange-400 hover:text-orange-300">
+                                    View source code →
+                                </a>
+                            </div>
+
+                        </article>
+                    ))}
+
+                </div>
+            </section>
+
+            <!-- Technical skills -->
+            <section id="skills" class="border-t border-neutral-800 py-16">
+
+                <p class="mb-3 font-mono text-sm text-orange-500">
+                    02 / TECHNOLOGIES
+                </p>
+
+                <h2 class="text-3xl font-bold">Technical toolkit</h2>
+
+                <p class="mt-3 text-neutral-400">
+                    Languages, frameworks and tools I've worked with
+                    throughout my projects.
+                </p>
+
+                <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+
+                    {skills.map(skill => (
+                        <div class="border-l border-neutral-700 pl-5">
+
+                            <h3 class="mb-4 font-mono text-sm font-semibold text-orange-400">
+                                {skill.category}
+                            </h3>
+
+                            <ul class="space-y-2 text-sm text-neutral-400">
+                                {skill.items.map(item => (
+                                    <li>{item}</li>
+                                ))}
+                            </ul>
+
+                        </div>
+                    ))}
+
+                </div>
+            </section>
+
+            <!-- Personal interests -->
+            <section class="border-t border-neutral-800 py-16">
+
+                <p class="mb-3 font-mono text-sm text-orange-500">
+                    03 / BEYOND THE CODE
+                </p>
+
+                <h2 class="text-3xl font-bold">
+                    More than software
+                </h2>
+
+                <div class="mt-6 max-w-3xl space-y-4 leading-relaxed text-neutral-400">
+                    <p>
+                        My interest in creating things extends beyond
+                        software. I enjoy experimenting with electronics,
+                        networks and physical prototyping.
+                    </p>
+
+                    <p>
+                        Outside technology, I've represented England at
+                        the Commonwealth Judo Championships and co-founded
+                        a university music events collective.
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- Contact -->
+            <section id="contact" class="border-t border-neutral-800 py-16">
+
+                <p class="mb-3 font-mono text-sm text-orange-500">
+                    04 / CONTACT
+                </p>
+
+                <h2 class="text-3xl font-bold">Let's connect.</h2>
+
+                <p class="mt-4 max-w-2xl leading-relaxed text-neutral-400">
+                    I'm currently looking for graduate software engineering
+                    opportunities where I can contribute, develop my technical
+                    abilities and learn from experienced engineers.
+                </p>
+
+                <div class="mt-8 flex flex-wrap gap-4">
+
+                    <a href="mailto:thomaseardley123@gmail.com"
+                       class="rounded-md border border-neutral-700 px-5 py-3 font-mono text-sm hover:border-orange-500">
+                        thomaseardley123@gmail.com
+                    </a>
+
+                    <a href="https://github.com/Thomas12356"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="rounded-md border border-neutral-700 px-5 py-3 font-mono text-sm hover:border-orange-500">
+                        GitHub ↗
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/thomas-eardley-450841219/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="rounded-md border border-neutral-700 px-5 py-3 font-mono text-sm hover:border-orange-500">
+                        LinkedIn ↗
+                    </a>
+
+                </div>
+
+            </section>
+
+        </main>
+
+</BaseLayout>
+
+<style is:global>
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0;
+        background-color: #101010;
+    }
+
+    section {
+        scroll-margin-top: 32px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
+</style>

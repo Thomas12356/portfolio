@@ -1,0 +1,26 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+---
+<CaseStudy name="SmartPlantPot" subtitle="Plant monitoring and automatic irrigation"
+    facts={[['Project type', 'Independent project'], ['Year', '2026'], ['Platform', 'ESP32 · C++ · PlatformIO']]}
+    github="https://github.com/Thomas12356/SmartPlantPot">
+    <section>
+        <h2>Overview</h2>
+        <p>I built a plant pot that measures soil moisture and waters itself from a reservoir. An ESP32 controls the pump and hosts a dashboard where I can inspect readings, calibrate the sensors and test the pump from a browser.</p>
+        <figure><img src="/projects/prototype.webp" width="1440" height="808" alt="Assembled SmartPlantPot prototype with its water reservoir and irrigation tubing" /><figcaption>The assembled irrigation system.</figcaption></figure>
+    </section>
+    <section>
+        <h2>Deciding when to water</h2>
+        <p>The firmware samples the sensors every two seconds and averages the analogue readings. By default, watering starts below 30% soil moisture and stops above 40%. That gap keeps small fluctuations around a single threshold from repeatedly switching the pump on and off.</p>
+        <figure><img loading="lazy" src="/projects/electronics.webp" width="1440" height="808" alt="ESP32 control circuitry wired to the prototype’s sensors" /><figcaption>Sensor inputs and pump control share one ESP32.</figcaption></figure>
+    </section>
+    <section>
+        <h2>Handling an empty reservoir</h2>
+        <p>A dry soil reading alone cannot start the pump. The controller also checks the reservoir level, sensor validity and pump fault state. A five-second runtime limit and a ten-second cooldown bound each automatic watering cycle. A warning LED makes faults visible at the pot.</p>
+    </section>
+    <section>
+        <h2>Inspecting the readings</h2>
+        <p>The local dashboard shows current conditions alongside 24 hours of sensor history. Calibration values persist across restarts, so adjusting a sensor through the browser carries through to the next watering decision.</p>
+        <figure><img loading="lazy" src="/projects/dashboard.webp" width="1440" height="997" alt="SmartPlantPot web dashboard displaying sensor measurements and system controls" /><figcaption>The dashboard served by the ESP32 over Wi-Fi.</figcaption></figure>
+    </section>
+</CaseStudy>

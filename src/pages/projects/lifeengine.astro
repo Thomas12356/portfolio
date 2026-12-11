@@ -1,0 +1,61 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+
+const repository = 'https://github.com/tom-and-dan/LifeEngine';
+const source = repository + '/blob/652bcc958023f5455fc04af1cddbf5d4585ec659';
+---
+<CaseStudy name="LifeEngine" subtitle="Intelligent scheduling and calendar management"
+    facts={[['Project type', 'Final-year university group project'], ['Team', 'Thomas Eardley and Dan Dixon'], ['Year', '2026'], ['Result', '72% — First-class mark']]}
+    github={repository}>
+    <section>
+        <h2>Overview</h2>
+        <p>Dan and I built LifeEngine at the University of Kent around two questions. Could a calendar help someone decide when to tackle a demanding task? And could they add an event in the time it takes to describe it? We built a full-stack calendar, connected a local language model to it and developed an optimiser that scores possible schedules.</p>
+        <figure><img src="/projects/lifeengine.webp" width="1440" height="699" alt="LifeEngine calendar application interface" /><figcaption>Our React application running in the browser.</figcaption></figure>
+    </section>
+    <section>
+        <h2>From registration to the first event</h2>
+        <p>I implemented registration, login, logout and the checks on protected routes. Registering had to do more than create an account. I used SQLAlchemy to initialise the user’s configuration and a default event type in PostgreSQL, so someone signing in for the first time could go straight to adding an event.</p>
+        <p class="mt-4">For password storage, I used PBKDF2-HMAC-SHA256 with a fresh 32-byte random salt per user, a server-side pepper and a configurable iteration count that defaults to 600,000. At login the service recomputes the hash and checks it with Python’s constant-time comparison. An expiring token in an HttpOnly cookie maintains the session. Because the browser sends that cookie automatically, the React client also supplies a CSRF token in the <code>X-CSRF-TOKEN</code> header for requests that change data.</p>
+        <a class="source" href={source + '/web-server/app/services/utils/auth_util.py'}>Password hashing implementation ↗</a>
+    </section>
+    <section>
+        <h2>Giving the chat agent one calendar tool</h2>
+        <p>I developed the agent service and connected the React chat to Flask. We tried FunctionGemma early on, but its tool calls were inconsistent in our tests and follow-up conversations were awkward. We chose Qwen2.5 7B through Ollama because it could handle both on our development hardware.</p>
+        <figure class="border-l-2 border-orange-500 pl-5">
+            <blockquote class="text-lg">“Add gym tomorrow from 5pm to 6pm.”</blockquote>
+            <figcaption>Event-creation request from integration test TC24.</figcaption>
+        </figure>
+        <p class="mt-4">The model uses the conversation history and a tool schema to extract the event details. I kept time handling in Python. The tool resolves “tomorrow” in the user’s timezone, converts the times to UTC and calls the same event service as the calendar form. That gives both interfaces the same validation and storage path. If the user leaves out essential details, the agent can ask a follow-up question.</p>
+        <a class="source" href={source + '/web-server/app/services/agent/tools.py'}>Event tool and date parsing ↗</a>
+    </section>
+    <section>
+        <h2>Keeping the calendar in sync</h2>
+        <p>I built approximately half of the React components, most of the Chakra UI styling and all of the responsive layouts. I also implemented Flask endpoints and contributed SQLAlchemy models. One interaction brings those layers together. After an event is saved, shared React context lets the calendar refresh its displayed events without making the user reload the page.</p>
+        <p class="mt-4">We organised the Flask API into blueprints for authentication, users, events and the agent. Keeping the event logic in a service paid off when I added chat as a second way to create events.</p>
+    </section>
+    <section>
+        <h2>Scoring a possible schedule</h2>
+        <p>Our genetic algorithm explores different arrangements of fixed and flexible events. My contribution was the scoring function. A free hour early in the day and a free hour after several demanding tasks look identical on a calendar. To score them, the evaluator simulates the day slot by slot, accumulating fatigue during activity and allowing recovery during breaks.</p>
+        <p class="mt-4">Important events earn more credit in slots with higher estimated energy. The score also accounts for preferred scheduling windows and separately compares a task’s energy needs with the user’s baseline energy pattern. These estimates are planning heuristics. We implemented the optimiser, but full integration with the calendar remained unfinished at submission.</p>
+        <a class="source" href={source + '/web-server/app/services/schedule_optimiser/evaluator/evaluator.py'}>Schedule evaluator ↗</a>
+    </section>
+    <section>
+        <h2>Testing the boundaries</h2>
+        <p>I helped define requirements, write and run tests, and record the evidence. Our traceability matrix linked 20 requirements to 30 cases across unit, integration, system and interface testing. For the agent, we paired the gym request with “Add an event”. The first case checked that the tool created an event. The second checked that the agent asked for details and left the calendar untouched.</p>
+        <a class="source" href={source + '/1.Docs/LifeEngine%20Test%20Plan.pdf'}>Test plan and traceability matrix (PDF) ↗</a>
+    </section>
+    <section>
+        <h2>Sharing one development server</h2>
+        <p>I configured an Ubuntu machine with an RTX 3060 (12 GB VRAM) to run Ollama and PostgreSQL in separate Docker containers. Tailscale let Dan and me reach the same database and model when working away from the local network. Running inference on our own hardware also meant we could repeat agent tests without paying per request.</p>
+    </section>
+    <section>
+        <h2>What I’d take into the next project</h2>
+        <p>Reviewing our early Adobe XD designs together helped us cut the scope to a calendar we could deliver. We split subsequent work by feature. I’d agree on API request formats earlier next time so that frontend and backend work could proceed independently.</p>
+        <p class="mt-4">Before giving the agent more tools, I’d automate the complete- and incomplete-request tests. I’d also persist chat sessions and rescheduling proposals with expiry times so a server restart wouldn’t discard a conversation or an outstanding proposal.</p>
+        <a class="source" href={source + '/1.Docs/LifeEngine%20Technical%20Report.pdf'}>Joint technical report (PDF) ↗</a>
+    </section>
+</CaseStudy>
+<style>
+    .source { display: inline-block; margin-top: 1rem; color: var(--color-orange-400); font-family: var(--font-mono); font-size: .875rem; }
+    .source:hover, .source:focus-visible { text-decoration: underline; }
+</style>
